@@ -2,8 +2,8 @@
 // Names, numbers and projects below are placeholders: replace them with your own.
 
 export const site = {
-  name: "Karmadeepsinh Jadeja",
-  initials: "KJ",
+  name: "Nehaba Jadeja",
+  initials: "NJ",
   role: "UI/UX & graphic designer",
   location: "India",
   availability: "Open for freelance work in 2027",
@@ -19,7 +19,7 @@ export const site = {
 
 export const nav = [
   { label: "Work", href: "#work", note: "the good stuff" },
-  { label: "About", href: "#about", note: "who's this guy" },
+  { label: "About", href: "#about", note: "who's behind this" },
   { label: "Services", href: "#services", note: "what you can hire me for" },
   { label: "Questions", href: "#questions", note: "before you ask" },
   { label: "Contact", href: "#contact", note: "say hello" },
@@ -87,7 +87,7 @@ export const projects: {
 export const about = {
   heading: "Half pixel-pusher, half poster-maker.",
   paragraphs: [
-    "I'm Karmadeepsinh, a designer who never managed to choose between screens and print, so I do both.",
+    "I'm Nehaba, a designer who never managed to choose between screens and print, so I do both.",
     "On the product side I research, wireframe, prototype and build design systems in Figma. On the graphic side I draw logos, set type and get ink on my hands. Each side makes the other better: my interfaces have a point of view, and my posters are easy to read.",
     "When I'm not designing I'm collecting packaging I like, redrawing bad signboards in my head, and losing arguments about fonts.",
   ],
