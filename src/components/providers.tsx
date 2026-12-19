@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -38,6 +39,25 @@ export function Providers({ children }: { children: React.ReactNode }) {
     ScrollTrigger.refresh();
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }, [ready]);
+
+  // On a page change, start at the top (or at the section named in the URL)
+  // and re-measure the scroll animations for the new page.
+  const pathname = usePathname();
+  const firstPath = useRef(true);
+  useEffect(() => {
+    if (firstPath.current) {
+      firstPath.current = false;
+      return;
+    }
+    const id = window.setTimeout(() => {
+      const target = window.location.hash ? document.querySelector<HTMLElement>(window.location.hash) : null;
+      ScrollTrigger.refresh();
+      if (lenisRef.current) lenisRef.current.scrollTo(target ?? 0, { immediate: true, force: true });
+      else if (target) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+    }, 60);
+    return () => window.clearTimeout(id);
+  }, [pathname]);
 
   const lockScroll = useCallback((locked: boolean) => {
     if (locked) lenisRef.current?.stop();

@@ -1,15 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { nav, site } from "@/content/site";
 import { useSite } from "./providers";
 
 const ease = [0.76, 0, 0.24, 1] as const;
+const MotionLink = motion.create(Link);
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const { lockScroll } = useSite();
+  const home = usePathname() === "/";
+  // On a project page, section links go back to the home page first.
+  const to = (href: string) => (home || href === "#contact" ? href : `/${href}`);
 
   useEffect(() => {
     lockScroll(open);
@@ -22,9 +28,9 @@ export function Nav() {
   return (
     <>
       <header className="pointer-events-none fixed inset-x-0 top-0 z-[70] flex items-center justify-between px-5 py-5 text-white mix-blend-difference md:px-10 md:py-7">
-        <a href="#top" aria-label={`${site.name}, back to top`} className="hand pointer-events-auto text-5xl leading-none">
+        <Link href={home ? "#top" : "/"} aria-label={home ? `${site.name}, back to top` : `${site.name}, home`} className="hand pointer-events-auto text-5xl leading-none">
           {site.initials.toLowerCase()}.
-        </a>
+        </Link>
         <button
           type="button"
           aria-expanded={open}
@@ -54,8 +60,8 @@ export function Nav() {
             <ul className="flex flex-col">
               {nav.map((item, i) => (
                 <li key={item.href} className="overflow-hidden border-t border-paper/15 last:border-b">
-                  <motion.a
-                    href={item.href}
+                  <MotionLink
+                    href={to(item.href)}
                     onClick={() => setOpen(false)}
                     className="group flex items-baseline justify-between gap-6 py-2 md:py-3"
                     initial={{ y: "110%" }}
@@ -69,7 +75,7 @@ export function Nav() {
                     <span className="hand hidden -rotate-2 text-4xl text-marker opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:block">
                       {item.note}
                     </span>
-                  </motion.a>
+                  </MotionLink>
                 </li>
               ))}
             </ul>

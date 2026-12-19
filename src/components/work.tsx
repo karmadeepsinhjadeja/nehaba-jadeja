@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { projects, site } from "@/content/site";
@@ -97,13 +98,9 @@ export function Work() {
           );
           return (
             <article key={p.title} className="shrink-0 lg:w-[62vw]" aria-label={`Project ${i + 1} of ${projects.length}: ${p.title}`}>
-              {p.href ? (
-                <a href={p.href} target="_blank" rel="noreferrer" data-cursor="View" className="group block">
-                  {body}
-                </a>
-              ) : (
-                <div className="group">{body}</div>
-              )}
+              <Link href={`/work/${p.slug}`} data-cursor="View" className="group block" aria-label={`${p.title}: read the case study`}>
+                {body}
+              </Link>
             </article>
           );
         })}
